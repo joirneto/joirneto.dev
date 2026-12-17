@@ -1,22 +1,21 @@
 import React from "react";
+import Section from "../Section";
 import Repo from "./Repo";
 import UserStats from "./UserStats";
 import { useCopy } from "../../lib/useCopy";
-const Repos = ({repos, user}) => {
-    const t = useCopy();
-    return (
-        <div>
-            <h3 className='text-orange lg:text-4xl text-3xl text-center font-bold uppercase mt-10'>{t.reposTitle}</h3>
-            <UserStats user={user} />
-            <div className='lg:grid lg:grid-cols-3 lg:gap-2 lg:my-6'>
-                {repos.map(repo => {
-                    return (
-                        <Repo key={repo.id} repo={repo}/>
-                    )
-                })}
-            </div>
-        </div>
-    )
-}
+
+const Repos = ({ repos, user }) => {
+  const t = useCopy();
+  return (
+    <Section title={t.reposTitle}>
+      <UserStats user={user} />
+      <div className="mt-6 grid gap-3 md:grid-cols-3">
+        {repos.map((repo) => (
+          <Repo key={repo.id} repo={repo} />
+        ))}
+      </div>
+    </Section>
+  );
+};
 
 export default Repos;

@@ -1,13 +1,28 @@
-import React from 'react'
+import { Outfit, Syne, IBM_Plex_Mono } from 'next/font/google'
 import '../styles/globals.css'
- 
+
+const sans = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-sans',
+})
+
+const display = Syne({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
+})
+
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+})
+
 export default function App({ Component, pageProps }) {
   return (
-    <React.Fragment>
-        <style jsx global>{`@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;700&display=swap');`}
-
-        </style>
-        <Component {...pageProps} />
-    </React.Fragment>
+    <div className={`${sans.className} ${sans.variable} ${display.variable} ${mono.variable}`}>
+      <Component {...pageProps} />
+    </div>
   )
 }

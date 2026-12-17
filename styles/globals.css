@@ -3,10 +3,21 @@
 @tailwind utilities;
 
 body {
-    background: #F3F4FB;
+  background: #07080d;
+  color: #eceae6;
 }
 
+.page {
+  min-height: 100vh;
+  background-color: #07080d;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(240, 94, 123, 0.18), transparent 55%),
+    linear-gradient(rgba(236, 234, 230, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 234, 230, 0.04) 1px, transparent 1px);
+  background-size: auto, 72px 72px, 72px 72px;
+}
 
-.bg-betwork {
-    background: #F3F4FB url(/images/back-network.png) top right no-repeat;
+.section-title {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.03em;
 }

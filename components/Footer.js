@@ -5,14 +5,13 @@ export default function Footer() {
   const t = useCopy();
 
   return (
-    <div>
-      <p className="text-center my-8 py-4 border-t-2">
-        {t.footer}
-        <br />
-        <a href="https://github.com/joirneto/joirneto.dev">
-          https://github.com/joirneto/joirneto.dev
+    <footer className="mx-auto max-w-5xl px-6 py-12 md:px-10">
+      <p className="border-t border-line pt-6 font-mono text-xs uppercase tracking-wider text-mute">
+        {t.footer}{" "}
+        <a href="https://github.com/joirneto/joirneto.dev" className="text-paper hover:text-orange">
+          github.com/joirneto/joirneto.dev
         </a>
       </p>
-    </div>
+    </footer>
   );
 }

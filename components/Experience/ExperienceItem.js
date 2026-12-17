@@ -2,31 +2,38 @@ import React from "react";
 
 const ExperienceItem = ({ position }) => {
   return (
-    <div className="border-dashed border-t mx-6 px-6 lg:px-12 py-6">
-      <h4 className="text-lg uppercase font-bold mb-2 text-orange">
-        {position.position}
-      </h4>
-      <p className="text-sm">
-        <span className="font-bold">{position.institution}</span>
-        <br />
+    <article className="border-t border-line py-8">
+      <div className="md:flex md:items-baseline md:justify-between md:gap-8">
+        <h4 className="font-display text-2xl text-paper">{position.position}</h4>
+        <p className="mt-1 font-mono text-xs uppercase tracking-wider text-orange md:mt-0 md:text-right">
+          {position.startDate} – {position.endDate}
+        </p>
+      </div>
+      <p className="mt-2 text-sm text-mute">
+        <span className="text-paper">{position.institution}</span>
+        {" · "}
         {position.employmentType}
-        <br />
-        {position.startDate} – {position.endDate}
       </p>
       {position.description && (
-        <p className="text-sm mt-3">{position.description}</p>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-paper/85">
+          {position.description}
+        </p>
       )}
       {position.highlights && (
-        <ul className="text-sm list-disc pl-5 mt-3 space-y-1">
+        <ul className="mt-4 max-w-3xl space-y-2 text-sm leading-relaxed text-paper/80">
           {position.highlights.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item} className="pl-4 before:mr-2 before:text-orange before:content-['–']">
+              {item}
+            </li>
           ))}
         </ul>
       )}
       {position.technologies && (
-        <p className="text-sm mt-3">{position.technologies}</p>
+        <p className="mt-4 max-w-3xl font-mono text-xs leading-relaxed text-mute">
+          {position.technologies}
+        </p>
       )}
-    </div>
+    </article>
   );
 };
 

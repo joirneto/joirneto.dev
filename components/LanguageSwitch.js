@@ -49,7 +49,7 @@ export default function LanguageSwitch() {
   const { locale } = useRouter();
 
   return (
-    <div className="absolute top-6 left-16 z-20 flex items-center gap-3">
+    <div className="absolute top-2 left-0 z-20 flex items-center gap-3">
       {options.map((option) => (
         <Link
           key={option.locale}

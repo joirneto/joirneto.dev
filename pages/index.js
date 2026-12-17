@@ -12,7 +12,7 @@ import Projects from '../components/Projects';
 
 const Index = ({ user, repos }) => {
     return (
-        <div className='container mx-auto bg-betwork'>
+        <div className='page'>
             <PageHead/>
             <Hero/>
             <Summary/>
@@ -27,7 +27,7 @@ const Index = ({ user, repos }) => {
     )
 }
 
-export async function getServerSideProps(context) {
+export async function getServerSideProps() {
     const API_URL = process.env.API_URL;
     const request = await fetch(`${API_URL}/api/getUser`);
     const { user, repos } = await request.json();
