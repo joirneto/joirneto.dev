@@ -2,12 +2,13 @@ import React from "react";
 
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { IoLogoWhatsapp } from "react-icons/io";
-import { SiGmail } from "react-icons/si";
+import { SiGmail, SiGooglemaps } from "react-icons/si";
 import { useCopy } from "../../lib/useCopy";
 
 const ContactMe = () => {
   const t = useCopy();
   const subject = encodeURIComponent(t.mailSubject);
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Brasília, DF, Brasil")}`;
 
   return (
     <div className="mx-8 px-8 relative border-orange border rounded md:px-16 pb-4 pt-10 mt-6">
@@ -30,9 +31,20 @@ const ContactMe = () => {
           rel="noreferrer"
           aria-label="WhatsApp"
         >
-          <IoLogoWhatsapp className="text-6xl md:text-7xl inline-block mr-6" />
+          <IoLogoWhatsapp className="text-6xl md:text-7xl inline-block" />
         </a>
       </p>
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={t.mapsLabel}
+        title={t.mapsLabel}
+        className="mt-4 flex items-center justify-center gap-2 text-sm"
+      >
+        <SiGooglemaps className="text-lg text-[#EA4335]" />
+        <span>{t.location}</span>
+      </a>
     </div>
   );
 };
