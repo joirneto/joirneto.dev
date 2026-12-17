@@ -1,11 +1,13 @@
 import React from 'react';
 import Head from 'next/head';
+import { useCopy } from '../lib/useCopy';
 
 const PageHead = () => {
+    const t = useCopy();
     return (
         <Head>
             <title>
-                Joir Neto - Software Engineer
+                {t.metaTitle}
             </title>
             <link rel='apple-touch-icon' sizes='57x57' href='/apple-icon-57x57.png' />
             <link rel='apple-touch-icon' sizes='60x60' href='/apple-icon-60x60.png' />

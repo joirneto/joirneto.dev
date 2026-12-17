@@ -2,26 +2,30 @@ import React from "react";
 
 const ExperienceItem = ({ position }) => {
   return (
-    <div className="border-dashed border-t lg:border-l lg:border-t-0 mx-6 px-6 lg:px-12 py-6">
+    <div className="border-dashed border-t mx-6 px-6 lg:px-12 py-6">
       <h4 className="text-lg uppercase font-bold mb-2 text-orange">
         {position.position}
       </h4>
-      <p className="text-sm uppercase">
-        {position.description}
+      <p className="text-sm">
+        <span className="font-bold">{position.institution}</span>
         <br />
+        {position.employmentType}
         <br />
-        <span className="text-sx normal-case font-bold">
-          {position.institution}
-        </span>
-        <br />
-        <span className="text-sx normal-case">{position.employmentType}</span>
-        <br />
-        <span className="text-sx normal-case">
-          {position.startDate} - {position.endDate}
-        </span>
-        <br />
-        <span className="text-sx normal-case">{position.profileHeadline}</span>
+        {position.startDate} – {position.endDate}
       </p>
+      {position.description && (
+        <p className="text-sm mt-3">{position.description}</p>
+      )}
+      {position.highlights && (
+        <ul className="text-sm list-disc pl-5 mt-3 space-y-1">
+          {position.highlights.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
+      {position.technologies && (
+        <p className="text-sm mt-3">{position.technologies}</p>
+      )}
     </div>
   );
 };

@@ -6,6 +6,9 @@ import Education from '../components/Education';
 import Footer from '../components/Footer';
 import Repos from '../components/Repos';
 import Experience from '../components/Experience';
+import Skills from '../components/Skills';
+import Certifications from '../components/Certifications';
+import Projects from '../components/Projects';
 
 const Index = ({ user, repos }) => {
     return (
@@ -15,6 +18,9 @@ const Index = ({ user, repos }) => {
             <Summary/>
             <Experience/>
             <Education/>
+            <Skills/>
+            <Certifications/>
+            <Projects/>
             <Repos user={user} repos={repos}/>
             <Footer/>
         </div>
