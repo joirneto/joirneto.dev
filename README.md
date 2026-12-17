@@ -15,8 +15,8 @@ These instructions will get you a copy of the project up and running on your loc
 Você precisa do NodeJS e do NPM instalado em sua máquina.
 
 ```
-nvm install 16
-nvm use 16
+nvm install 24
+nvm use 24
 npm install
 npm run dev
 ```

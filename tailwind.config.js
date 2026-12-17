@@ -1,18 +1,19 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./pages/**/*.{js,jsx}",
+    "./components/**/*.{js,jsx}",
   ],
   theme: {
     fontFamily: {
-      sans: ["'Titillium Web'"]
+      sans: ["Titillium Web", "sans-serif"],
     },
     extend: {
       colors: {
-        orange:'#F05E7B'
-      }
+        orange: {
+          DEFAULT: "#F05E7B",
+        },
+      },
     },
   },
   plugins: [],
